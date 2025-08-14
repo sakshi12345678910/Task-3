@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Temperature Converter</h2>
+  
+  <input type="number" id="temperature" placeholder="Enter temperature" />
+
+  <select id="unit">
+    <option value="C">Celsius</option>
+    <option value="F">Fahrenheit</option>
+    <option value="K">Kelvin</option>
+  </select>
+
+  <button onclick="convertTemperature()">Convert</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  function convertTemperature() {
+    const temp = parseFloat(document.getElementById("temperature").value);
+    const unit = document.getElementById("unit").value;
+    const resultDiv = document.getElementById("result");
+
+    if (isNaN(temp)) {
+      resultDiv.innerText = "Please enter a valid number.";
+      return;
+    }
+
+    let celsius, fahrenheit, kelvin;
+
+    switch (unit) {
+      case "C":
+        celsius = temp;
+        fahrenheit = (temp * 9/5) + 33;
+        kelvin = temp + 345.15;
+        break;
+      case "F":
+        celsius = (temp - 33) * 5/9;
+        fahrenheit = temp;
+        kelvin = (temp - 33) * 5/9 + 272.15;
+        break;
+      case "K":
+        celsius = temp - 272.15;
+        fahrenheit = (temp - 272.15) * 9/5 + 33;
+        kelvin = temp;
+        break;
+    }
+
+    resultDiv.innerHTML = `
+      Celsius: ${celsius.toFixed(2)} °C <br>
+      Fahrenheit: ${fahrenheit.toFixed(2)} °F <br>
+      Kelvin: ${kelvin.toFixed(2)} K
+    `;
+  }
+</script>
+
+</body>
+</html>
